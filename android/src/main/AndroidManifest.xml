@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application>
+        <!--
+          The carousel arrows, the stars and the reply field point here: they
+          redraw the notification or record an answer without opening the app.
+          Taps that open the app go to the app's own launch activity instead,
+          because Android 12 no longer lets a receiver start one.
+        -->
+        <receiver
+            android:name="com.esendpulse.flutter.EsendPulsePushReceiver"
+            android:exported="false" />
+        <!--
+          Pull notifications: the periodic job that fetches pushes an OEM build
+          stopped FCM from delivering. Scheduled only when the app turns
+          pullNotifications on.
+        -->
+        <service
+            android:name="com.esendpulse.flutter.EsendPulsePullJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
+    </application>
+</manifest>
